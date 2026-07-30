@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRide - Premium Bus Ticket Booking System</title>
+    <meta name="description" content="Book intercity bus tickets online with SmartRide. Best prices, zero booking fee, real-time seat selection, and instant e-ticket generation.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-smartride">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                <div class="logo-icon"><i class="bi bi-bus-front"></i></div>
+                <span class="fs-4 tracking-tight text-primary font-heading">Smart<span class="text-main">Ride</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="buses.html">Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mybookings.html">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary rounded-circle theme-toggle-btn p-2 me-2" title="Toggle Theme">
+                        <i class="bi bi-moon-stars-fill text-primary"></i>
+                    </button>
+                    <div id="navAuthArea" class="d-flex align-items-center"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <span class="badge bg-primary-light text-primary rounded-pill px-3 py-2 fw-semibold mb-3">
+                <i class="bi bi-shield-check me-1"></i> India's Most Trusted Bus Booking Platform
+            </span>
+            <h1 class="hero-title mb-3">Travel Safely & Comfortably Anywhere in India</h1>
+            <p class="hero-subtitle mx-auto mb-4">Book luxury AC Sleeper, Semi-Sleeper & Volvo bus tickets at guaranteed lowest prices with instant e-ticket delivery.</p>
+        </div>
+    </section>
+
+    <!-- Floating Bus Search Form -->
+    <div class="container">
+        <div class="search-card">
+            <form action="buses.html" method="GET">
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold text-muted small"><i class="bi bi-geo-alt-fill text-primary me-1"></i>FROM</label>
+                        <input type="text" class="form-control form-control-lg" id="searchFrom" name="from" placeholder="Enter departure city" required>
+                    </div>
+
+                    <div class="col-lg-1 col-md-12 text-center align-self-center">
+                        <button type="button" class="btn btn-light rounded-circle shadow-sm p-2 my-2 my-lg-0" onclick="swapCities()" title="Swap Cities">
+                            <i class="bi bi-arrow-left-right text-primary"></i>
+                        </button>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold text-muted small"><i class="bi bi-geo-fill text-danger me-1"></i>TO</label>
+                        <input type="text" class="form-control form-control-lg" id="searchTo" name="to" placeholder="Enter destination city" required>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold text-muted small"><i class="bi bi-calendar-event-fill text-warning me-1"></i>TRAVEL DATE</label>
+                        <input type="date" class="form-control form-control-lg" id="searchDate" name="date" required>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <button type="submit" class="btn btn-primary-custom btn-lg w-100 py-3 rounded-pill fw-bold">
+                            <i class="bi bi-search me-2"></i>Search Buses
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Advantages / Why Choose SmartRide -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-primary fw-bold tracking-wider text-uppercase">Why SmartRide</span>
+                <h2 class="display-6 fw-bold">Why Millions Choose SmartRide for Travel</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="glass-card glass-card-hover p-4 text-center h-100">
+                        <div class="icon-circle bg-primary-light text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.8rem;">
+                            <i class="bi bi-ticket-detailed"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Instant E-Ticket</h5>
+                        <p class="text-muted small mb-0">Get instant SMS and Email confirmation with QR-coded PDF tickets for hassle-free boarding.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="glass-card glass-card-hover p-4 text-center h-100">
+                        <div class="icon-circle bg-success-light text-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.8rem; background: rgba(16,185,129,0.12);">
+                            <i class="bi bi-grid-3x3-gap-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Live Seat Map</h5>
+                        <p class="text-muted small mb-0">Choose your favorite window, aisle, lower or upper berth seats with real-time seat availability maps.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="glass-card glass-card-hover p-4 text-center h-100">
+                        <div class="icon-circle bg-warning-light text-warning rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.8rem; background: rgba(245,158,11,0.12);">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">100% Safe Payments</h5>
+                        <p class="text-muted small mb-0">Pay securely via UPI, Credit/Debit cards, NetBanking, or Mobile Wallets with encrypted gateways.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="glass-card glass-card-hover p-4 text-center h-100">
+                        <div class="icon-circle bg-info-light text-info rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.8rem; background: rgba(6,182,212,0.12);">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">24/7 Customer Care</h5>
+                        <p class="text-muted small mb-0">Our dedicated support team is available round-the-clock to assist you with booking or refund queries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Statistics Section -->
+    <section class="py-5 bg-body-tertiary border-top border-bottom">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <h2 class="display-5 fw-extrabold text-primary mb-1 counter-value" data-target="500000">0</h2>
+                    <p class="text-muted fw-semibold mb-0">Happy Passengers</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="display-5 fw-extrabold text-success mb-1 counter-value" data-target="2500">0</h2>
+                    <p class="text-muted fw-semibold mb-0">Verified Buses</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="display-5 fw-extrabold text-warning mb-1 counter-value" data-target="150">0</h2>
+                    <p class="text-muted fw-semibold mb-0">Popular Routes</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h2 class="display-5 fw-extrabold text-info mb-1 counter-value" data-target="99">0</h2>
+                    <p class="text-muted fw-semibold mb-0">% Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Popular Routes -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <span class="text-primary fw-bold text-uppercase">Top Routes</span>
+                    <h2 class="fw-bold mb-0">Popular Bus Routes</h2>
+                </div>
+                <a href="buses.html" class="btn btn-outline-primary rounded-pill fw-semibold">View All Routes <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card glass-card-hover p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge bg-primary-light text-primary fw-bold">AC Sleeper</span>
+                            <span class="text-success fw-bold">Starts @ ₹1,250</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Mumbai <i class="bi bi-arrow-right text-primary px-2"></i> Goa</h4>
+                        <p class="text-muted small mb-3">Daily 12+ buses available • Volvo 9600 Multi-Axle</p>
+                        <a href="buses.html?from=Mumbai&to=Goa" class="btn btn-primary-custom w-100 rounded-pill">Book Ticket</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card glass-card-hover p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge bg-primary-light text-primary fw-bold">Luxury AC Sleeper</span>
+                            <span class="text-success fw-bold">Starts @ ₹1,550</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Delhi <i class="bi bi-arrow-right text-primary px-2"></i> Manali</h4>
+                        <p class="text-muted small mb-3">Daily 15+ buses available • Zingbus Premium</p>
+                        <a href="buses.html?from=Delhi&to=Manali" class="btn btn-primary-custom w-100 rounded-pill">Book Ticket</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card glass-card-hover p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge bg-primary-light text-primary fw-bold">Semi-Sleeper</span>
+                            <span class="text-success fw-bold">Starts @ ₹890</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Bangalore <i class="bi bi-arrow-right text-primary px-2"></i> Hyderabad</h4>
+                        <p class="text-muted small mb-3">Daily 20+ buses available • Royal Travels</p>
+                        <a href="buses.html?from=Bangalore&to=Hyderabad" class="btn btn-primary-custom w-100 rounded-pill">Book Ticket</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-primary fw-bold text-uppercase">Testimonials</span>
+                <h2 class="display-6 fw-bold">What Our Travelers Say</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"Booking bus tickets through SmartRide was effortless. The seat map accurately showed lower deck berths, and the bus arrived right on schedule!"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">RS</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Rahul Sharma</h6>
+                                <small class="text-muted">Traveler from Mumbai</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"I loved the instant PDF e-ticket feature with QR code. No printout needed—just showed my phone at boarding point!"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">PS</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Priya Sen</h6>
+                                <small class="text-muted">Traveler from Delhi</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"Great customer support and seamless payment via Google Pay UPI. I always check SmartRide first before planning intercity bus trips."</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">VK</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Vikram Kumar</h6>
+                                <small class="text-muted">Traveler from Bangalore</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="logo-icon"><i class="bi bi-bus-front"></i></div>
+                        <span class="fs-4 fw-bold font-heading text-white">SmartRide</span>
+                    </div>
+                    <p class="text-secondary small">SmartRide is India's leading online bus ticketing platform offering hassle-free intercity bus travel reservations, instant tickets, and 24/7 assistance.</p>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold text-white mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-secondary">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-decoration-none text-secondary">About Us</a></li>
+                        <li class="mb-2"><a href="buses.html" class="text-decoration-none text-secondary">Search Buses</a></li>
+                        <li class="mb-2"><a href="mybookings.html" class="text-decoration-none text-secondary">My Bookings</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-decoration-none text-secondary">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold text-white mb-3">Top Routes</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        <li class="mb-2"><a href="buses.html?from=Mumbai&to=Goa" class="text-decoration-none text-secondary">Mumbai to Goa Bus</a></li>
+                        <li class="mb-2"><a href="buses.html?from=Delhi&to=Manali" class="text-decoration-none text-secondary">Delhi to Manali Bus</a></li>
+                        <li class="mb-2"><a href="buses.html?from=Bangalore&to=Hyderabad" class="text-decoration-none text-secondary">Bangalore to Hyderabad Bus</a></li>
+                        <li class="mb-2"><a href="buses.html?from=Chennai&to=Bangalore" class="text-decoration-none text-secondary">Chennai to Bangalore Bus</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold text-white mb-3">Newsletter</h6>
+                    <p class="text-secondary small mb-3">Subscribe to receive exclusive promo codes and discount deals.</p>
+                    <form onsubmit="event.preventDefault(); showToast('Subscribed to newsletter!', 'success');">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-sm" placeholder="Your email address" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4 text-center text-secondary small">
+                <p class="mb-0">© 2026 SmartRide Inc. All rights reserved. Designed for AI Full Stack Internship Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="backToTopBtn" class="back-to-top"><i class="bi bi-arrow-up-short"></i></div>
+
+    <!-- Scripts -->
+    <script href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

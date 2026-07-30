@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - SmartRide</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-smartride">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                <div class="logo-icon"><i class="bi bi-bus-front"></i></div>
+                <span class="fs-4 tracking-tight text-primary font-heading">Smart<span class="text-main">Ride</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="buses.html">Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mybookings.html">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary rounded-circle theme-toggle-btn p-2 me-2" title="Toggle Theme">
+                        <i class="bi bi-moon-stars-fill text-primary"></i>
+                    </button>
+                    <div id="navAuthArea" class="d-flex align-items-center"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bus Header Summary -->
+    <section class="bg-primary-light py-4 border-bottom">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-md-8">
+                    <span class="badge bg-primary text-white mb-2" id="seatBusType">AC Sleeper</span>
+                    <h2 class="fw-bold mb-1" id="seatBusName">IntrCity SmartBus Volvo 9600</h2>
+                    <div class="d-flex flex-wrap align-items-center gap-3 text-muted fw-semibold small">
+                        <div><i class="bi bi-geo-alt-fill text-danger me-1"></i>Route: <span id="seatBusRoute">Mumbai → Goa</span></div>
+                        <div><i class="bi bi-calendar-event text-primary me-1"></i>Date: <span id="seatTravelDate">2026-08-05</span></div>
+                        <div><i class="bi bi-clock-fill text-warning me-1"></i>Timing: <span id="seatBusTiming">20:30 - 07:30</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <small class="text-muted d-block">Price per seat</small>
+                    <h3 class="fw-bold text-success mb-0" id="seatPricePerTicket">₹1,250</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seat Layout & Selection Section -->
+    <section class="py-5">
+        <div class="container">
+            
+            <!-- Seat Legend -->
+            <div class="glass-card p-3 mb-4 max-w-700 mx-auto">
+                <div class="d-flex flex-wrap align-items-center justify-content-center gap-4">
+                    <div class="legend-item">
+                        <div class="legend-box border border-2 border-success"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box bg-primary"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box bg-secondary"></div>
+                        <span>Booked</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box border border-2 border-pink" style="border-color: #ec4899 !important;"></div>
+                        <span>Ladies Only</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                
+                <!-- Seat Map Container -->
+                <div class="col-lg-7">
+                    <div class="glass-card p-4">
+                        
+                        <!-- Deck Tabs -->
+                        <ul class="nav nav-pills justify-content-center mb-4 gap-2" id="deckTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active rounded-pill px-4" id="lower-tab" data-bs-toggle="tab" data-bs-target="#lowerDeck" type="button" role="tab">
+                                    <i class="bi bi-layers-fill me-1"></i> Lower Deck
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded-pill px-4" id="upper-tab" data-bs-toggle="tab" data-bs-target="#upperDeck" type="button" role="tab">
+                                    <i class="bi bi-layers me-1"></i> Upper Deck
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="deckTabsContent">
+                            <!-- Lower Deck Tab -->
+                            <div class="tab-pane fade show active" id="lowerDeck" role="tabpanel">
+                                <div class="seat-bus-wrapper" id="seatLayoutLower">
+                                    <!-- Rendered dynamically by js/seats.js -->
+                                </div>
+                            </div>
+                            <!-- Upper Deck Tab -->
+                            <div class="tab-pane fade" id="upperDeck" role="tabpanel">
+                                <div class="seat-bus-wrapper" id="seatLayoutUpper">
+                                    <!-- Rendered dynamically by js/seats.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Selection Summary & Boarding Info -->
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 sticky-top" style="top: 90px;">
+                        <h4 class="fw-bold mb-3 border-bottom pb-2">Booking Details</h4>
+
+                        <!-- Boarding & Dropping Points -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold small text-muted">SELECT BOARDING POINT</label>
+                            <select class="form-select mb-3" id="boardingPointSelect"></select>
+
+                            <label class="form-label fw-semibold small text-muted">SELECT DROPPING POINT</label>
+                            <select class="form-select" id="droppingPointSelect"></select>
+                        </div>
+
+                        <!-- Selected Seats Breakdown -->
+                        <div class="bg-body p-3 rounded-3 border mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted fw-semibold">Seats Selected:</span>
+                                <span class="fw-bold text-primary" id="selectedSeatCount">0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted fw-semibold">Seat Numbers:</span>
+                                <span class="fw-bold text-main" id="selectedSeatsList">None</span>
+                            </div>
+                            <div class="border-top my-2"></div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5">Total Amount:</span>
+                                <span class="fw-bold fs-4 text-success" id="selectedSeatsTotal">₹0</span>
+                            </div>
+                            <small class="text-muted d-block mt-1">*Includes 5% GST tax</small>
+                        </div>
+
+                        <button id="btnProceedToBooking" class="btn btn-primary-custom btn-lg w-100 rounded-pill fw-bold" onclick="proceedToPassengerDetails()" disabled>
+                            Continue to Passenger Details <i class="bi bi-arrow-right me-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0">© 2026 SmartRide Inc. All rights reserved. Designed for AI Full Stack Internship Project.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="backToTopBtn" class="back-to-top"><i class="bi bi-arrow-up-short"></i></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/seats.js"></script>
+</body>
+</html>

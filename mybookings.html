@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - SmartRide</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-smartride">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                <div class="logo-icon"><i class="bi bi-bus-front"></i></div>
+                <span class="fs-4 tracking-tight text-primary font-heading">Smart<span class="text-main">Ride</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="buses.html">Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mybookings.html">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary rounded-circle theme-toggle-btn p-2 me-2" title="Toggle Theme">
+                        <i class="bi bi-moon-stars-fill text-primary"></i>
+                    </button>
+                    <div id="navAuthArea" class="d-flex align-items-center"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Banner -->
+    <section class="bg-primary-light py-4 border-bottom">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h2 class="fw-extrabold font-heading text-main mb-1">My Booking History</h2>
+                    <p class="text-muted mb-0 small">Manage your upcoming trips, download e-tickets, or cancel reservations.</p>
+                </div>
+                <a href="buses.html" class="btn btn-primary-custom rounded-pill"><i class="bi bi-plus-lg me-1"></i> Book New Ticket</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            
+            <!-- Filter Tabs -->
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <button class="btn btn-primary rounded-pill px-4 booking-tab-btn active" data-filter="all">All Bookings</button>
+                <button class="btn btn-outline-primary rounded-pill px-4 booking-tab-btn" data-filter="confirmed">Confirmed</button>
+                <button class="btn btn-outline-primary rounded-pill px-4 booking-tab-btn" data-filter="completed">Completed</button>
+                <button class="btn btn-outline-primary rounded-pill px-4 booking-tab-btn" data-filter="cancelled">Cancelled</button>
+            </div>
+
+            <!-- Bookings List Container -->
+            <div id="myBookingsContainer">
+                <!-- Dynamically rendered by js/mybookings.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Ticket Preview Modal -->
+    <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-ticket-perforated me-2"></i>SmartRide E-Ticket Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <small class="text-muted d-block text-uppercase fw-bold">Booking ID</small>
+                            <h5 class="fw-bold text-primary" id="modalTicketId">SR-000000</h5>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <small class="text-muted d-block text-uppercase fw-bold">Status</small>
+                            <span class="badge bg-success" id="modalTicketStatus">Confirmed</span>
+                        </div>
+                    </div>
+                    <div class="border-top my-3"></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <small class="text-muted d-block">Bus Service</small>
+                            <strong id="modalTicketBusName">-</strong>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted d-block">Route</small>
+                            <strong id="modalTicketRoute">-</strong>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted d-block">Travel Date</small>
+                            <strong id="modalTicketDate">-</strong>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted d-block">Seats</small>
+                            <span class="badge bg-primary" id="modalTicketSeats">-</span>
+                        </div>
+                        <div class="col-12">
+                            <small class="text-muted d-block">Passenger(s)</small>
+                            <span id="modalTicketPassengers" class="fw-semibold">-</span>
+                        </div>
+                        <div class="col-12">
+                            <small class="text-muted d-block">Total Paid</small>
+                            <strong class="text-success fs-5" id="modalTicketAmount">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary-custom rounded-pill" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0">© 2026 SmartRide Inc. All rights reserved. Designed for AI Full Stack Internship Project.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="backToTopBtn" class="back-to-top"><i class="bi bi-arrow-up-short"></i></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/mybookings.js"></script>
+</body>
+</html>

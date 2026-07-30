@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartRide</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-smartride">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                <div class="logo-icon bg-warning text-dark"><i class="bi bi-shield-lock-fill"></i></div>
+                <span class="fs-4 tracking-tight text-primary font-heading">Smart<span class="text-main">Ride</span> <span class="badge bg-warning text-dark fs-6 rounded-pill ms-2">Admin</span></span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <button class="btn btn-outline-secondary rounded-circle theme-toggle-btn p-2 me-2" title="Toggle Theme">
+                    <i class="bi bi-moon-stars-fill text-primary"></i>
+                </button>
+                <div id="navAuthArea"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            
+            <!-- Left Admin Sidebar -->
+            <div class="col-lg-2 admin-sidebar p-3">
+                <div class="nav flex-column nav-pills me-3">
+                    <a href="#" class="admin-menu-item admin-nav-item active" data-section="dashboard">
+                        <i class="bi bi-speedometer2 text-primary"></i> Dashboard
+                    </a>
+                    <a href="#" class="admin-menu-item admin-nav-item" data-section="buses">
+                        <i class="bi bi-bus-front text-success"></i> Bus Manager
+                    </a>
+                    <a href="#" class="admin-menu-item admin-nav-item" data-section="bookings">
+                        <i class="bi bi-ticket-perforated text-info"></i> Manage Bookings
+                    </a>
+                    <a href="#" class="admin-menu-item admin-nav-item" data-section="users">
+                        <i class="bi bi-people text-warning"></i> Registered Users
+                    </a>
+                    <hr>
+                    <a href="index.html" class="admin-menu-item text-secondary">
+                        <i class="bi bi-house"></i> Public Homepage
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Admin Content Area -->
+            <div class="col-lg-10 p-4">
+                
+                <!-- Section 1: Dashboard Analytics Overview -->
+                <div id="sec-dashboard" class="admin-section">
+                    <h3 class="fw-bold mb-4">Admin Dashboard & Performance Metrics</h3>
+
+                    <!-- KPI Cards Row -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="glass-card p-4 text-center border-start border-primary border-4">
+                                <small class="text-muted fw-bold text-uppercase d-block mb-1">Total Buses</small>
+                                <h2 class="display-6 fw-bold text-primary mb-0" id="kpiTotalBuses">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="glass-card p-4 text-center border-start border-info border-4">
+                                <small class="text-muted fw-bold text-uppercase d-block mb-1">Active Routes</small>
+                                <h2 class="display-6 fw-bold text-info mb-0" id="kpiTotalRoutes">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="glass-card p-4 text-center border-start border-warning border-4">
+                                <small class="text-muted fw-bold text-uppercase d-block mb-1">Total Bookings</small>
+                                <h2 class="display-6 fw-bold text-warning mb-0" id="kpiTotalBookings">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="glass-card p-4 text-center border-start border-success border-4">
+                                <small class="text-muted fw-bold text-uppercase d-block mb-1">Total Revenue</small>
+                                <h2 class="display-6 fw-bold text-success mb-0" id="kpiTotalRevenue">₹0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue & Quick Actions Row -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-8">
+                            <div class="glass-card p-4 h-100">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-graph-up-arrow text-success me-2"></i>Weekly Revenue Breakdown</h5>
+                                <div class="progress-stacked mb-3" style="height: 28px;">
+                                    <div class="progress" role="progressbar" style="width: 35%" title="Volvo AC Sleeper">
+                                        <div class="progress-bar bg-primary fw-bold">Volvo AC (35%)</div>
+                                    </div>
+                                    <div class="progress" role="progressbar" style="width: 40%" title="Scania Semi Sleeper">
+                                        <div class="progress-bar bg-success fw-bold">Scania (40%)</div>
+                                    </div>
+                                    <div class="progress" role="progressbar" style="width: 25%" title="Express Non-AC">
+                                        <div class="progress-bar bg-warning text-dark fw-bold">Express (25%)</div>
+                                    </div>
+                                </div>
+                                <small class="text-muted">Real-time revenue synchronization based on local storage transaction history.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="glass-card p-4 h-100">
+                                <h5 class="fw-bold mb-3">Quick Admin Actions</h5>
+                                <button class="btn btn-primary-custom w-100 mb-2 py-2 fw-semibold" onclick="openAddBusModal()">
+                                    <i class="bi bi-plus-circle me-1"></i> Add New Bus Service
+                                </button>
+                                <button class="btn btn-outline-primary w-100 mb-2 py-2 fw-semibold" onclick="document.querySelector('[data-section=bookings]').click()">
+                                    <i class="bi bi-ticket-perforated me-1"></i> View All Reservations
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Bus Management (CRUD) -->
+                <div id="sec-buses" class="admin-section d-none">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h3 class="fw-bold mb-0">Bus Fleet Management</h3>
+                        <button class="btn btn-primary-custom rounded-pill" onclick="openAddBusModal()">
+                            <i class="bi bi-plus-lg me-1"></i> Add New Bus
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-3 overflow-x-auto">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Bus Name & Operator</th>
+                                    <th>Type</th>
+                                    <th>Route</th>
+                                    <th>Timings</th>
+                                    <th>Fare</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBusesTableBody">
+                                <!-- Rendered dynamically by js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 3: Bookings Management -->
+                <div id="sec-bookings" class="admin-section d-none">
+                    <h3 class="fw-bold mb-4">Master Booking Reservations</h3>
+                    <div class="glass-card p-3 overflow-x-auto">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Bus Name</th>
+                                    <th>Route</th>
+                                    <th>Travel Date</th>
+                                    <th>Passenger</th>
+                                    <th>Seats</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBookingsTableBody">
+                                <!-- Rendered dynamically by js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 4: Users Management -->
+                <div id="sec-users" class="admin-section d-none">
+                    <h3 class="fw-bold mb-4">Registered Platform Accounts</h3>
+                    <div class="glass-card p-3 max-w-700">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTableBody">
+                                <!-- Rendered dynamically by js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Bus Modal -->
+    <div class="modal fade" id="addEditBusModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="busModalTitle">Add New Bus</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addEditBusForm" onsubmit="saveBusModalSubmit(event)">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="modalBusId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Bus Name</label>
+                                <input type="text" class="form-control" id="modalBusName" placeholder="e.g. Royal Travels Multi-Axle" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Operator</label>
+                                <input type="text" class="form-control" id="modalBusOperator" placeholder="e.g. Royal Travels" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Bus Type</label>
+                                <select class="form-select" id="modalBusType">
+                                    <option value="AC Sleeper">AC Sleeper</option>
+                                    <option value="AC Semi Sleeper">AC Semi Sleeper</option>
+                                    <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                                    <option value="Non-AC Seater">Non-AC Seater</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Bus Number</label>
+                                <input type="text" class="form-control" id="modalBusNumber" placeholder="MH-12-AB-1234" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">From City</label>
+                                <input type="text" class="form-control" id="modalBusFrom" placeholder="Departure City" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">To City</label>
+                                <input type="text" class="form-control" id="modalBusTo" placeholder="Destination City" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Departure Time</label>
+                                <input type="text" class="form-control" id="modalBusDeparture" placeholder="20:30" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Arrival Time</label>
+                                <input type="text" class="form-control" id="modalBusArrival" placeholder="07:30" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Ticket Price (₹)</label>
+                                <input type="number" class="form-control" id="modalBusPrice" placeholder="1200" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom rounded-pill px-4">Save Bus Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

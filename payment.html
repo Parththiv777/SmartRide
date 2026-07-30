@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - SmartRide</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-smartride">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                <div class="logo-icon"><i class="bi bi-bus-front"></i></div>
+                <span class="fs-4 tracking-tight text-primary font-heading">Smart<span class="text-main">Ride</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="buses.html">Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mybookings.html">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary rounded-circle theme-toggle-btn p-2 me-2" title="Toggle Theme">
+                        <i class="bi bi-moon-stars-fill text-primary"></i>
+                    </button>
+                    <div id="navAuthArea" class="d-flex align-items-center"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Steps Header -->
+    <section class="bg-primary-light py-3 border-bottom no-print">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-center gap-4 text-center">
+                <div class="fw-bold text-muted"><span class="badge bg-secondary rounded-circle me-1">1</span> Select Seats</div>
+                <i class="bi bi-chevron-right text-muted"></i>
+                <div class="fw-bold text-muted"><span class="badge bg-secondary rounded-circle me-1">2</span> Passenger Details</div>
+                <i class="bi bi-chevron-right text-muted"></i>
+                <div class="fw-bold text-primary"><span class="badge bg-primary rounded-circle me-1">3</span> Payment & E-Ticket</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Payment Checkout Section -->
+    <section class="py-5" id="checkoutSection">
+        <div class="container">
+            
+            <div class="d-flex align-items-center justify-content-between mb-4 glass-card p-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clock-history text-danger fs-4"></i>
+                    <span class="fw-semibold">Complete payment within:</span>
+                </div>
+                <h4 class="fw-bold text-danger mb-0 font-monospace" id="payTimerDisplay">05:00</h4>
+            </div>
+
+            <div class="row g-4">
+                
+                <!-- Left Payment Method Selection -->
+                <div class="col-lg-7">
+                    <h4 class="fw-bold mb-4"><i class="bi bi-credit-card-2-front-fill text-primary me-2"></i>Select Payment Method</h4>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="payment-opt-btn active" data-method="upi">
+                                <i class="bi bi-qr-code-scan fs-3 text-primary"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">UPI / QR Code</h6>
+                                    <small class="text-muted">GPay, PhonePe, Paytm, BHIM</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="payment-opt-btn" data-method="card">
+                                <i class="bi bi-credit-card fs-3 text-success"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Credit / Debit Card</h6>
+                                    <small class="text-muted">Visa, Mastercard, RuPay</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="payment-opt-btn" data-method="netbanking">
+                                <i class="bi bi-bank fs-3 text-warning"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Net Banking</h6>
+                                    <small class="text-muted">SBI, HDFC, ICICI, Axis</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="payment-opt-btn" data-method="wallet">
+                                <i class="bi bi-wallet2 fs-3 text-info"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Mobile Wallet</h6>
+                                    <small class="text-muted">Paytm Wallet, Amazon Pay</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Method Panels -->
+                    <div class="glass-card p-4">
+                        
+                        <!-- UPI Panel -->
+                        <div id="panel-upi" class="payment-method-panel">
+                            <div class="text-center py-3">
+                                <h5 class="fw-bold mb-2">Scan & Pay via UPI App</h5>
+                                <p class="text-muted small mb-3">Open any UPI app on your smartphone to scan the code below</p>
+                                <div class="bg-white p-3 d-inline-block rounded-3 border shadow-sm mb-3">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=smartride@upi&pn=SmartRide" alt="UPI QR Code" class="img-fluid" style="width: 180px; height: 180px;">
+                                </div>
+                                <div class="max-w-400 mx-auto">
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" placeholder="Enter Virtual Payment Address (e.g. mobile@upi)">
+                                        <button class="btn btn-primary" onclick="processPayment('UPI (VPA)')">Pay Now</button>
+                                    </div>
+                                    <button class="btn btn-success-custom w-100 rounded-pill py-2 font-heading" onclick="processPayment('UPI (QR Code)')">
+                                        <i class="bi bi-check-circle-fill me-1"></i> I Have Completed QR Payment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Panel -->
+                        <div id="panel-card" class="payment-method-panel d-none">
+                            <h5 class="fw-bold mb-3">Card Details</h5>
+                            <form onsubmit="event.preventDefault(); processPayment('Credit / Debit Card');">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Cardholder Name</label>
+                                    <input type="text" class="form-control" placeholder="Name as printed on card" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Card Number</label>
+                                    <input type="text" class="form-control" placeholder="16-digit card number" maxlength="19" required>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Expiry Date</label>
+                                        <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">CVV</label>
+                                        <input type="password" class="form-control" placeholder="3-digit CVV" maxlength="4" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom w-100 rounded-pill py-3 fw-bold">Pay & Confirm Ticket</button>
+                            </form>
+                        </div>
+
+                        <!-- Netbanking Panel -->
+                        <div id="panel-netbanking" class="payment-method-panel d-none">
+                            <h5 class="fw-bold mb-3">Choose Your Bank</h5>
+                            <div class="mb-3">
+                                <select class="form-select form-select-lg">
+                                    <option>State Bank of India (SBI)</option>
+                                    <option>HDFC Bank</option>
+                                    <option>ICICI Bank</option>
+                                    <option>Axis Bank</option>
+                                    <option>Kotak Mahindra Bank</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary-custom w-100 rounded-pill py-3 fw-bold" onclick="processPayment('Net Banking')">Proceed to Bank Portal</button>
+                        </div>
+
+                        <!-- Wallet Panel -->
+                        <div id="panel-wallet" class="payment-method-panel d-none">
+                            <h5 class="fw-bold mb-3">Select Wallet</h5>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="walletOpt" id="wPaytm" checked>
+                                <label class="form-check-label fw-semibold" for="wPaytm">Paytm Wallet</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="walletOpt" id="wAmazon">
+                                <label class="form-check-label fw-semibold" for="wAmazon">Amazon Pay Balance</label>
+                            </div>
+                            <button class="btn btn-primary-custom w-100 rounded-pill py-3 fw-bold" onclick="processPayment('Mobile Wallet')">Link & Pay</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Trip Summary -->
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 sticky-top" style="top: 90px;">
+                        <h4 class="fw-bold mb-3 border-bottom pb-2">Payment Summary</h4>
+                        <div class="mb-3">
+                            <h5 class="fw-bold text-primary mb-1" id="payBusName">Bus Name</h5>
+                            <p class="text-muted small mb-1" id="payRoute">Route</p>
+                            <p class="text-muted small mb-1">Travel Date: <strong id="payDate">2026-08-05</strong></p>
+                            <p class="text-muted small mb-0">Seats: <span class="badge bg-primary-light text-primary" id="paySeats">L04</span></p>
+                        </div>
+                        <div class="border-top my-3"></div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold fs-5">Amount Payable:</span>
+                            <span class="fw-bold fs-3 text-success" id="payTotalAmount">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Processing Overlay Modal -->
+    <div id="paymentProcessingOverlay" class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-75 d-none d-flex align-items-center justify-content-center" style="z-index: 99999;">
+        <div class="glass-card p-5 text-center bg-white text-dark max-w-400">
+            <div class="spinner-border text-primary mb-3" style="width: 3.5rem; height: 3.5rem;" role="status"></div>
+            <h4 class="fw-bold mb-2">Processing Payment...</h4>
+            <p class="text-muted small mb-0">Please do not refresh or press back button. Confirming your bus reservation with banking servers.</p>
+        </div>
+    </div>
+
+    <!-- E-Ticket Success Section -->
+    <section class="py-5 d-none" id="ticketSuccessSection">
+        <div class="container">
+            <div class="text-center mb-4 no-print">
+                <div class="icon-circle bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; font-size: 2.2rem;">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <h2 class="display-6 fw-bold text-success">Booking Confirmed!</h2>
+                <p class="text-muted">Your bus ticket has been successfully generated and saved to your account history.</p>
+                
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <button class="btn btn-primary-custom rounded-pill px-4" onclick="downloadTicket()"><i class="bi bi-download me-1"></i> Download Ticket (HTML)</button>
+                    <button class="btn btn-outline-dark rounded-pill px-4" onclick="printTicket()"><i class="bi bi-printer me-1"></i> Print Ticket</button>
+                    <a href="mybookings.html" class="btn btn-outline-primary rounded-pill px-4"><i class="bi bi-ticket-perforated me-1"></i> View All Bookings</a>
+                </div>
+            </div>
+
+            <!-- E-Ticket Card Layout -->
+            <div class="max-w-700 mx-auto" id="printableTicket">
+                <div class="ticket-card">
+                    <div class="ticket-header d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="logo-icon bg-white text-primary"><i class="bi bi-bus-front"></i></div>
+                            <span class="fs-4 fw-bold font-heading text-white">SmartRide E-Ticket</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-success fs-6">CONFIRMED</span>
+                            <div class="small text-white-50 mt-1">Booking ID: <strong class="text-white" id="ticketBookingId">SR-984210</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block text-uppercase fw-bold">Bus Service & Number</small>
+                                <h5 class="fw-bold text-primary mb-0" id="ticketBusName">IntrCity SmartBus Volvo 9600</h5>
+                                <small class="text-muted fw-semibold" id="ticketBusNo">MH-12-SB-9988</small>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <small class="text-muted d-block text-uppercase fw-bold">Route</small>
+                                <h5 class="fw-bold mb-0" id="ticketRoute">Mumbai → Goa</h5>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4 bg-body p-3 rounded-3 border">
+                            <div class="col-6 col-md-3">
+                                <small class="text-muted d-block">Travel Date</small>
+                                <strong id="ticketTravelDate">2026-08-05</strong>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <small class="text-muted d-block">Departure</small>
+                                <strong id="ticketTime">20:30 - 07:30</strong>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <small class="text-muted d-block">Seats</small>
+                                <span class="badge bg-primary text-white" id="ticketSeats">L04, L05</span>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <small class="text-muted d-block">Total Paid</small>
+                                <strong class="text-success" id="ticketAmount">₹2,750</strong>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">Primary Passenger</small>
+                                <strong class="fs-6 text-main" id="ticketPassengerName">Rahul Sharma</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">Boarding Point</small>
+                                <strong class="fs-6 text-main" id="ticketBoarding">Borivali East (08:30 PM)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Stub with Barcode -->
+                    <div class="ticket-stub p-4 bg-body text-center">
+                        <div id="ticketBarcode" class="mb-2"></div>
+                        <small class="text-muted">Present this ticket barcode or QR code on your mobile device at boarding.</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5 no-print">
+        <div class="container text-center text-secondary small">
+            <p class="mb-0">© 2026 SmartRide Inc. All rights reserved. Designed for AI Full Stack Internship Project.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>
